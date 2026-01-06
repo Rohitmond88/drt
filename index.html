@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DSRT — Intelligence That Thinks</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+
+<style>
+:root {
+  --accent: #22f0c8;
+  --accent-hover: #1de0b8;
+  --bg-dark: #05070c;
+  --text-muted: rgba(255,255,255,0.7);
+  --card-bg: rgba(255,255,255,0.03);
+  --card-bg-hover: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(34,240,200,0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(34,240,200,0.12), transparent 60%),
+    url("DSRT API PAGE 1------- BACKRGOUND.png") center/cover no-repeat fixed,
+    var(--bg-dark);
+  color: white;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===================== DSRT NAV ===================== */
+.nav-wrapper {
+  position: fixed;
+  top: 24px;
+  left: 32px;
+  z-index: 9999;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand {
+  font-weight: 600;
+  color: white;
+}
+
+.nav a {
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: white;
+}
+
+/* ===================== CONTACT US BUTTON ===================== */
+.contact-us-button {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 1000;
+  padding: 14px 24px;
+  border-radius: 50px;
+  background: rgba(34,240,200,0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(34,240,200,0.4);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+.contact-us-button:hover {
+  background: rgba(34,240,200,0.25);
+  border-color: rgba(34,240,200,0.8);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(34,240,200,0.3);
+}
+
+.contact-us-button i {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.contact-us-button:hover i {
+  transform: rotate(15deg) scale(1.2);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ===================== CONTACT MODAL ===================== */
+.contact-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5,7,12,0.95);
+  backdrop-filter: blur(10px);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-out;
+  padding: 20px;
+}
+
+.contact-modal.active {
+  display: flex;
+}
+
+.contact-modal-content {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(34,240,200,0.3);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  transform: translateY(20px);
+  animation: slideUp 0.4s ease-out 0.1s forwards;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 5px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-modal:hover {
+  color: var(--accent);
+  background: rgba(34,240,200,0.1);
+}
+
+.contact-modal h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 28px;
+  background: linear-gradient(90deg, #22f0c8, #1de0b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-modal p {
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 0 3px rgba(34,240,200,0.1);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-btn {
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(34,240,200,0.2), rgba(34,240,200,0.1));
+  border: 1px solid rgba(34,240,200,0.5);
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, rgba(34,240,200,0.3), rgba(34,240,200,0.2));
+  border-color: rgba(34,240,200,0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(34,240,200,0.2);
+}
+
+.submit-btn i {
+  transition: transform 0.3s ease;
+}
+
+.submit-btn:hover i {
+  transform: translateX(5px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  to { transform: translateY(0); }
+}
+
+/* ===================== MOBILE RESPONSIVE FOR CONTACT MODAL ===================== */
+@media (max-width: 768px) {
+  .contact-us-button {
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+  
+  .contact-modal-content {
+    padding: 30px 25px;
+    max-width: 450px;
+    margin: 0 15px;
+  }
+  
+  .contact-modal h2 {
+    font-size: 24px;
+  }
+  
+  .contact-modal p {
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+  
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  
+  .contact-form {
+    gap: 16px;
+  }
+  
+  .submit-btn {
+    padding: 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-us-button {
+    bottom: 15px;
+    right: 15px;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+  
+  .contact-us-button span {
+    display: none;
+  }
+  
+  .contact-us-button i {
+    margin: 0;
+    font-size: 18px;
+  }
+  
+  .contact-modal-content {
+    padding: 25px 20px;
+    max-width: 100%;
+    margin: 0 10px;
+  }
+  
+  .contact-modal h2 {
+    font-size: 22px;
+  }
+  
+  .contact-modal p {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+  }
+  
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+  
+  .contact-form {
+    gap: 14px;
+  }
+  
+  .close-modal {
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+  
+  .submit-btn {
+    padding: 13px;
+    font-size: 12px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+  .contact-modal-content {
+    padding: 20px 16px;
+    margin: 0 8px;
+  }
+  
+  .contact-modal h2 {
+    font-size: 20px;
+  }
+  
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 10px 12px;
+  }
+}
+
+/* ===================== MOBILE NAV ===================== */
+@media (max-width: 768px) {
+  .nav-wrapper {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .nav {
+    gap: 16px;
+    font-size: 11px;
+    flex-wrap: wrap;
+    /* justify-content: center; */
+  }
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(60px, 10vh, 100px) 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  width: 100%;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+/* FIXED LOGO SIZING - MORE CONSISTENT ACROSS DEVICES */
+.logo {
+  width: 100%;
+  max-width: 760px;
+  min-width: 280px;
+  height: auto;
+  min-height: 80px; /* Minimum height to prevent collapsing */
+  max-height: 300px; /* Maximum height to prevent overflow */
+  margin: 0 auto 28px;
+  display: block;
+  object-fit: contain; /* Ensures logo scales properly */
+  transition: transform 0.5s ease;
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.tagline {
+  font-size: clamp(14px, 1.8vw, 16px);
+  color: var(--text-muted);
+  max-width: 720px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  padding: 0 15px;
+}
+
+/* CTA BUTTON */
+.cta {
+  padding: 14px 36px;
+  border-radius: 999px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(34,240,200,0.45);
+  background: rgba(34,240,200,0.1);
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  z-index: 1;
+  cursor: pointer;
+  width: 190px;
+  box-sizing: border-box;
+  text-align: center;
+  margin: 0 auto;
+  display: block;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34,240,200,0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.cta:hover {
+  background: rgba(34,240,200,0.15);
+  border-color: rgba(34,240,200,0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(34,240,200,0.2);
+}
+
+.cta:hover::before {
+  left: 100%;
+}
+
+.cta:active {
+  transform: translateY(-1px);
+}
+
+/* ===================== SECTION BASE ===================== */
+.section {
+  padding: clamp(60px, 10vw, 140px) clamp(20px, 5vw, 8vw);
+  position: relative;
+  z-index: 2;
+}
+
+.section h2 {
+  font-size: clamp(28px, 5vw, 36px);
+  margin-bottom: 16px;
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+}
+
+/* .section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.5s ease;
+} */
+
+/* .section:hover h2::after {
+  width: 100px;
+} */
+
+.section p.lead {
+  max-width: 720px;
+  color: var(--text-muted);
+  margin: 0 auto clamp(40px, 8vw, 80px);
+  line-height: 1.7;
+  text-align: center;
+  padding: 0 15px;
+  font-size: clamp(14px, 1.8vw, 16px);
+}
+
+/* ===================== GRID (6 cards) ===================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(24px, 3vw, 34px) clamp(20px, 2.5vw, 30px);
+  min-height: 220px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34,240,200,0.05), transparent);
+  transition: left 0.7s ease;
+}
+
+.card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(34,240,200,0.1);
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover h3 i {
+  transform: rotate(15deg) scale(1.2);
+}
+
+.card:hover h3 {
+  color: var(--accent);
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(16px, 1.8vw, 18px);
+  margin-bottom: 14px;
+  transition: color 0.3s ease;
+}
+
+.card i {
+  color: var(--accent);
+  transition: all 0.3s ease;
+  font-size: clamp(16px, 1.8vw, 18px);
+}
+
+.card p {
+  font-size: clamp(13px, 1.6vw, 14px);
+  color: var(--text-muted);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+  flex-grow: 1;
+}
+
+.card:hover p {
+  color: rgba(255,255,255,0.9);
+}
+
+/* ===================== TIMELINE ===================== */
+.timeline {
+  max-width: 900px;
+  margin: 60px auto 0;
+  border-left: 2px solid rgba(255,255,255,0.12);
+  padding-left: clamp(20px, 4vw, 40px);
+}
+
+.milestone {
+  position: relative;
+  margin-bottom: clamp(40px, 5vw, 60px);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  padding-right: 15px;
+}
+
+.milestone:hover {
+  transform: translateX(10px);
+}
+
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: clamp(-36px, -4vw, -51px);
+  top: 6px;
+  width: clamp(10px, 1.5vw, 14px);
+  height: clamp(10px, 1.5vw, 14px);
+  border-radius: 50%;
+  background: var(--accent);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.milestone:hover::before {
+  transform: scale(1.5);
+  box-shadow: 0 0 20px rgba(34,240,200,0.5);
+}
+
+.milestone h4 {
+  font-size: clamp(16px, 2vw, 18px);
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.milestone:hover h4 {
+  color: var(--accent);
+}
+
+.milestone p {
+  color: var(--text-muted);
+  font-size: clamp(13px, 1.6vw, 14px);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.milestone:hover p {
+  color: rgba(255,255,255,0.9);
+}
+
+/* ===================== CANVAS - SNOW EFFECT ===================== */
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* ===================== ANIM ===================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== HOW DSRT WORKS ===================== */
+.how-dsrt {
+  text-align: center;
+  overflow: hidden;
+}
+
+.dsrt-system {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  min-height: 600px;
+  margin: clamp(60px, 10vw, 120px) auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dsrt-core {
+  position: relative;
+  width: clamp(140px, 25vw, 180px);
+  height: clamp(140px, 25vw, 180px);
+  border-radius: 50%;
+  background: rgba(34,240,200,0.08);
+  border: 1px solid rgba(34,240,200,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  animation: corePulse 4s ease-in-out infinite;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  z-index: 10;
+  margin: 60px auto;
+}
+
+.dsrt-core:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 60px rgba(34,240,200,0.3);
+  border-color: rgba(34,240,200,0.8);
+}
+
+.dsrt-core span {
+  font-size: clamp(13px, 1.5vw, 15px);
+  line-height: 1.4;
+  transition: all 0.3s ease;
+}
+
+.dsrt-core:hover span {
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+/* NODE CONTAINER */
+.node-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+.node {
+  width: 100%;
+  padding: 22px 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  text-align: left;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  z-index: 5;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.node::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34,240,200,0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.node:hover::before {
+  left: 100%;
+}
+
+.node:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(34,240,200,0.6);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 0 1px rgba(34,240,200,0.3);
+  transform: translateY(-8px);
+}
+
+.node h4 {
+  font-size: clamp(15px, 1.8vw, 17px);
+  margin-bottom: 10px;
+  color: white;
+  transition: color 0.3s ease;
+  position: relative;
+  display: inline-block;
+}
+
+.node h4::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.node:hover h4 {
+  color: var(--accent);
+}
+
+.node:hover h4::after {
+  width: 100%;
+}
+
+.node p {
+  font-size: clamp(13px, 1.5vw, 14px);
+  color: var(--text-muted);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.node:hover p {
+  color: rgba(255,255,255,0.9);
+}
+
+/* Desktop layout for nodes */
+@media (min-width: 1024px) {
+  .node-container {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 700px;
+    max-height: 700px;
+  }
+  
+  .node {
+    position: absolute;
+    width: 220px;
+    padding: 24px 22px;
+  }
+  
+  .perception { 
+    top: 5%; 
+    left: 50%; 
+    transform: translateX(-50%);
+  }
+  
+  .reasoning { 
+    right: 5%; 
+    top: 50%; 
+    transform: translateY(-50%);
+  }
+  
+  .orchestration { 
+    bottom: 5%; 
+    left: 50%; 
+    transform: translateX(-50%);
+  }
+  
+  .execution { 
+    left: 5%; 
+    top: 50%; 
+    transform: translateY(-50%);
+  }
+  
+  .perception:hover { 
+    transform: translateX(-50%) translateY(-8px);
+  }
+  
+  .reasoning:hover { 
+    transform: translateY(-50%) translateY(-8px);
+  }
+  
+  .orchestration:hover { 
+    transform: translateX(-50%) translateY(-8px);
+  }
+  
+  .execution:hover { 
+    transform: translateY(-50%) translateY(-8px);
+  }
+}
+
+/* Tablet layout */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .node-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 700px;
+  }
+  
+  .node {
+    padding: 20px 18px;
+  }
+  
+  .dsrt-core {
+    margin: 50px auto;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 767px) {
+  .node-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 400px;
+  }
+  
+  .node {
+    padding: 18px 16px;
+  }
+  
+  .dsrt-core {
+    margin: 40px auto;
+    width: 140px;
+    height: 140px;
+  }
+  
+  .dsrt-system {
+    min-height: 500px;
+  }
+}
+
+/* Animated Ring */
+.dsrt-lines {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  max-width: 600px;
+  max-height: 600px;
+  z-index: 1;
+}
+
+.dsrt-lines circle {
+  fill: none;
+  stroke: rgba(34,240,200,0.25);
+  stroke-width: 1;
+  stroke-dasharray: 6 8;
+  animation: rotate 40s linear infinite;
+  transition: stroke 0.3s ease;
+}
+
+.dsrt-system:hover .dsrt-lines circle {
+  stroke: rgba(34,240,200,0.4);
+  animation-duration: 20s;
+}
+
+/* Animations */
+@keyframes rotate {
+  from { transform: rotate(0deg); transform-origin: 50% 50%; }
+  to { transform: rotate(360deg); transform-origin: 50% 50%; }
+}
+
+@keyframes corePulse {
+  0%,100% { box-shadow: 0 0 0 rgba(34,240,200,0.0); }
+  50% { box-shadow: 0 0 50px rgba(34,240,200,0.3); }
+}
+
+/* ===================== FINAL : DSRT IN MOTION ===================== */
+.final-motion {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: clamp(40px, 8vw, 60px) 20px;
+}
+
+.final-motion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at bottom, rgba(34,240,200,0.18), transparent 55%),
+    url("last page bg.png") center/cover no-repeat;
+  z-index: 0;
+  transition: transform 0.5s ease;
+}
+
+.final-motion:hover::before {
+  transform: scale(1.05);
+}
+
+.final-motion-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  width: 100%;
+  padding: clamp(20px, 4vw, 40px) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FIXED: DSRT IN MOTION logo - Better responsive sizing */
+.motion-logo {
+  width: 100%;
+  max-width: 820px;
+  min-width: 280px;
+  height: auto;
+  min-height: 60px; /* Minimum height to prevent collapsing */
+  max-height: 250px; /* Maximum height to prevent overflow */
+  margin: 0 auto 26px;
+  display: block;
+  object-fit: contain; /* Ensures logo scales properly */
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 0 10px rgba(34,240,200,0.3));
+}
+
+.motion-logo:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 20px rgba(34,240,200,0.5));
+}
+
+/* Tagline */
+.motion-tagline {
+  font-size: clamp(13px, 1.8vw, 15px);
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 15px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.final-motion:hover .motion-tagline {
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 0 10px rgba(34,240,200,0.3);
+}
+
+/* Subline */
+.motion-sub {
+  margin-top: 10px;
+  font-size: clamp(11px, 1.5vw, 13px);
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.04em;
+  transition: all 0.3s ease;
+  padding: 0 15px;
+  text-align: center;
+}
+
+.final-motion:hover .motion-sub {
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.06em;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-inner, .section, .final-motion-content {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Cursor styles */
+body {
+  cursor: default;
+}
+
+.card, .node, .cta, .nav a, .dsrt-core {
+  cursor: pointer;
+}
+
+/* ===================== RESPONSIVE BREAKPOINTS ===================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .hero {
+    padding: 120px 20px 60px;
+  }
+  
+  .logo {
+    max-height: 200px;
+    margin-bottom: 20px;
+  }
+  
+  .section {
+    padding: 80px 20px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .motion-logo {
+    max-height: 180px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero {
+    padding: 100px 16px 40px;
+  }
+  
+  .logo {
+    max-height: 150px;
+    min-height: 60px;
+  }
+  
+  .section {
+    padding: 60px 16px;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .motion-logo {
+    max-height: 120px;
+  }
+  
+  .tagline, .motion-tagline {
+    font-size: 14px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .hero {
+    padding: 90px 12px 30px;
+  }
+  
+  .logo {
+    max-height: 120px;
+  }
+  
+  .motion-logo {
+    max-height: 100px;
+  }
+  
+  .tagline, .motion-tagline {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 330px){
+  .hero {
+    padding: 90px 12px 30px;
+  }
+  
+  .logo {
+    max-height: 120px;
+  }
+  
+  .motion-logo {
+    max-height: 100px;
+    width: 300px;
+    margin-left: -28px;
+  }
+  
+  .tagline, .motion-tagline {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<!-- CONTACT US BUTTON -->
+<button class="contact-us-button" id="contactBtn">
+  <i class="fas fa-envelope"></i>
+  <span>Contact Us</span>
+</button>
+
+<!-- CONTACT MODAL -->
+<div class="contact-modal" id="contactModal">
+  <div class="contact-modal-content">
+    <button class="close-modal" id="closeModal">
+      <i class="fas fa-times"></i>
+    </button>
+    
+    <h2>Get In Touch</h2>
+    <p>Have questions about DSRT? We'd love to hear from you.</p>
+    
+    <!-- Google Form Integration - CHANGED ONLY THIS SECTION -->
+    <form class="contact-form" id="contactForm" 
+          action="https://docs.google.com/forms/d/e/1FAIpQLSfQA4DvnwVNPX3Qc7KPzMix6WFVem619mOmbR_fzKuDq-Mi6Q/viewform?usp=header" 
+          method="POST" 
+          target="hidden_iframe">
+      
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" 
+               id="name" 
+               name="entry.2005620554"
+               required 
+               value=""
+               placeholder="Enter your full name">
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" 
+               id="email" 
+               name="entry.1045781291"
+               required 
+               placeholder="Enter your email">
+      </div>
+      
+      <!-- CHANGED FROM SELECT TO INPUT -->
+      <div class="form-group">
+        <label for="subject">Subject </label>
+        <input type="text" 
+               id="subject" 
+               name="entry.1065046570"
+               placeholder="Enter your subject">
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Message </label>
+        <textarea id="message" 
+                  name="entry.1166974658" 
+                  placeholder="Tell us about your inquiry..."></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">
+        <span>Send Message</span>
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </form>
+    
+    <!-- Hidden iframe for form submission -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrapper">
+  <nav class="nav">
+    <a href="index.html" class="active">DSRT</a>
+    <a href="#">API</a>
+    <a href="#">developers</a>
+    <a href="#">Company</a>
+    <a href="#">SOCIAL</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <img src="bglogo.png" class="logo" alt="DSRT Logo">
+    <p class="tagline">
+      DSRT is a self‑directed intelligence architecture built to reason,
+      adapt, and operate across complex real‑world systems.
+    </p>
+    <a href="#" class="cta">Coming Soon!</a>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="section">
+  <h2>| OUR PRINCIPLES |</h2>
+  <p class="lead">
+    DSRT is an AI‑native systems company building intelligence that thinks,
+    plans, and acts with intent.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-brain"></i> Who We Are</h3>
+      <p>DSRT builds AI‑native intelligence systems engineered to reason, adapt, and operate in real‑world complexity.
+         Autonomous intelligence designed to act with intent.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-bullseye"></i> Our Mission</h3>
+      <p>To create intelligence systems that perform reliably in complex, high‑stakes environments.
+         We move beyond prompts toward autonomous systems that collaborate, adapt, and act with control.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-eye"></i> Our Vision</h3>
+      <p>A future where intelligent systems don't just respond—but understand and decide.
+        DSRT is building long‑horizon autonomy powered by memory, reasoning, and purposeful action.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-network-wired"></i> What Makes Us Different</h3>
+      <p>AI‑native, system‑level intelligence built for autonomy—not retrofitted automation.
+        Agent orchestration, memory, and enterprise‑grade control are foundational, not add‑ons.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-cubes"></i> What We Build</h3>
+      <p>Autonomous intelligence systems capable of reasoning, perception, and controlled execution.
+        Designed for safe, dependable deployment in mission‑critical, real‑world operations</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-gears"></i> Our Approach</h3>
+      <p>A systems‑first architecture with explicit reasoning, memory, and execution control.
+         Built for reliability, observability, and human collaboration where it matters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 : HOW DSRT WORKS -->
+<section class="section how-dsrt">
+  <h2>How DSRT Works</h2>
+  <p class="lead">
+    DSRT is not a single model or workflow. It is a coordinated intelligence
+    system that continuously observes, reasons, orchestrates, and acts.
+  </p>
+
+  <div class="dsrt-system">
+    <div class="dsrt-core">
+      <span>DSRT<br>Core</span>
+    </div>
+
+    <div class="node-container">
+      <div class="node perception">
+        <h4>Perception</h4>
+        <p>Signals from tools, data streams, environments, and humans are transformed into structured context.</p>
+      </div>
+
+      <div class="node reasoning">
+        <h4>Reasoning & Memory</h4>
+        <p>Persistent memory and explicit reasoning allow DSRT to understand state, recall history, and plan ahead.</p>
+      </div>
+
+      <div class="node orchestration">
+        <h4>Agent Orchestration</h4>
+        <p>Specialized agents are dynamically coordinated with defined roles, constraints, and objectives.</p>
+      </div>
+
+      <div class="node execution">
+        <h4>Controlled Execution</h4>
+        <p>Actions are executed through verified pathways with safeguards, observability, and human oversight.</p>
+      </div>
+    </div>
+
+    <svg class="dsrt-lines" viewBox="0 0 600 600">
+      <circle cx="300" cy="300" r="220" />
+    </svg>
+  </div>
+</section>
+
+<!-- FINAL PAGE : DSRT IN MOTION -->
+<section class="final-motion">
+  <div class="final-motion-content">
+    <img 
+      src="Screenshot_2026-01-04_151030-removebg-preview.png" 
+      alt="DSRT In Motion"
+      class="motion-logo"
+    />
+
+    <p class="motion-tagline">
+      An autonomous intelligence system that observes, reasons,
+      and acts — continuously.
+      <br>
+      #LETS GO AUTONOMOUS 
+    </p>
+    
+    <br>
+    <p class="motion-sub">
+      [ Early access to DSRT I will be available soon. ]
+    </p>
+  </div>
+</section>
+
+<script>
+/* CONTACT MODAL FUNCTIONALITY */
+const contactBtn = document.getElementById('contactBtn');
+const contactModal = document.getElementById('contactModal');
+const closeModal = document.getElementById('closeModal');
+const contactForm = document.getElementById('contactForm');
+
+// Open modal
+contactBtn.addEventListener('click', () => {
+  contactModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+});
+
+// Close modal
+closeModal.addEventListener('click', () => {
+  contactModal.classList.remove('active');
+  document.body.style.overflow = 'auto';
+});
+
+// Close modal when clicking outside
+contactModal.addEventListener('click', (e) => {
+  if (e.target === contactModal) {
+    contactModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+    contactModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+});
+
+// Form submission to Google Forms
+contactForm.addEventListener('submit', function(e) {
+  // Don't prevent default - let it submit to Google Forms
+  // Just show loading state
+  
+  const submitBtn = this.querySelector('.submit-btn');
+  const originalText = submitBtn.innerHTML;
+  
+  // Show loading state
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Sending...</span>';
+  submitBtn.disabled = true;
+  
+  // The form will automatically submit to Google Forms via the iframe
+  // Reset form after a delay
+  setTimeout(() => {
+    submitBtn.innerHTML = '<i class="fas fa-check"></i><span>Message Sent!</span>';
+    submitBtn.style.background = 'linear-gradient(135deg, rgba(76,175,80,0.3), rgba(76,175,80,0.2))';
+    submitBtn.style.borderColor = 'rgba(76,175,80,0.5)';
+    
+    // Reset form after 2 seconds
+    setTimeout(() => {
+      contactForm.reset();
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+      submitBtn.style.background = 'linear-gradient(135deg, rgba(34,240,200,0.2), rgba(34,240,200,0.1))';
+      submitBtn.style.borderColor = 'rgba(34,240,200,0.5)';
+      
+      // Close modal after successful submission
+      setTimeout(() => {
+        contactModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }, 1000);
+    }, 2000);
+  }, 1000);
+});
+
+/* SNOW EFFECT */
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let w, h;
+const flakes = [];
+let animationId;
+const pointer = { x: null, y: null, radius: 80 };
+
+// Check for reduced motion preference
+let reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionMediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+motionMediaQuery.addEventListener('change', () => {
+  reduceMotion = motionMediaQuery.matches;
+  if (reduceMotion && animationId) {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+    ctx.clearRect(0, 0, w, h);
+  } else if (!reduceMotion && !animationId) {
+    drawSnow();
+  }
+});
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+
+// Initialize only if motion is not reduced
+if (!reduceMotion) {
+  resize();
+  window.addEventListener("resize", resize);
+
+  // Create snowflakes
+  const flakeCount = Math.min(180, Math.floor((w * h) / 10000));
+  for (let i = 0; i < flakeCount; i++) {
+    flakes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.6 + 0.6,
+      vy: Math.random() * 2.0 + 2.0,
+      vx: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.4 + 0.4
+    });
+  }
+
+  // Mouse interaction
+  let mouseMoveTimeout;
+  window.addEventListener("mousemove", e => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    
+    clearTimeout(mouseMoveTimeout);
+    mouseMoveTimeout = setTimeout(() => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    }, 16);
+  });
+
+  // Touch interaction
+  window.addEventListener("touchmove", e => {
+    const t = e.touches[0];
+    pointer.x = t.clientX;
+    pointer.y = t.clientY;
+  }, { passive: true });
+
+  window.addEventListener("mouseleave", () => {
+    pointer.x = pointer.y = null;
+  });
+
+  window.addEventListener("touchend", () => {
+    pointer.x = pointer.y = null;
+  });
+
+  // Draw snow
+  function drawSnow() {
+    if (reduceMotion) return;
+    
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.beginPath();
+
+    flakes.forEach(f => {
+      // Pointer repulsion
+      if (pointer.x !== null && pointer.y !== null) {
+        const dx = f.x - pointer.x;
+        const dy = f.y - pointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < pointer.radius) {
+          const force = (pointer.radius - dist) / pointer.radius;
+          f.x += dx * force * 0.6;
+          f.y += dy * force * 0.6;
+          f.opacity = Math.min(0.8, f.opacity + 0.05);
+        } else {
+          f.opacity = Math.max(0.4, f.opacity - 0.01);
+        }
+      }
+
+      // Draw each flake
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
+      // Update position
+      f.y += f.vy;
+      f.x += f.vx;
+
+      // Wrap around edges
+      if (f.y > h) {
+        f.y = -5;
+        f.x = Math.random() * w;
+        f.r = Math.random() * 1.6 + 0.6;
+        f.opacity = Math.random() * 0.4 + 0.4;
+      }
+      if (f.x > w) f.x = 0;
+      if (f.x < 0) f.x = w;
+    });
+
+    ctx.fill();
+    animationId = requestAnimationFrame(drawSnow);
+  }
+
+  // Start animation
+  drawSnow();
+}
+
+// Cleanup
+window.addEventListener('beforeunload', () => {
+  if (animationId) {
+    cancelAnimationFrame(animationId);
+  }
+});
+
+/* TOUCH-FRIENDLY INTERACTIONS */
+document.addEventListener('touchstart', (e) => {
+  const card = e.target.closest('.card');
+  if (card) {
+    card.classList.add('touch-active');
+    setTimeout(() => card.classList.remove('touch-active'), 300);
+  }
+  
+  const node = e.target.closest('.node');
+  if (node) {
+    node.classList.add('touch-active');
+    setTimeout(() => node.classList.remove('touch-active'), 300);
+  }
+}, { passive: true });
+
+/* RIPPLE EFFECT */
+const ctaButton = document.querySelector('.cta');
+ctaButton.addEventListener('click', function(e) {
+  if (reduceMotion) return;
+  
+  const rect = this.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  
+  const ripple = document.createElement('span');
+  ripple.style.position = 'absolute';
+  ripple.style.borderRadius = '50%';
+  ripple.style.backgroundColor = 'rgba(34,240,200,0.3)';
+  ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+  ripple.style.animation = 'ripple 0.6s linear';
+  ripple.style.left = `${x}px`;
+  ripple.style.top = `${y}px`;
+  
+  this.appendChild(ripple);
+  
+  setTimeout(() => {
+    ripple.remove();
+  }, 600);
+});
+
+// Add CSS for ripple animation
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes ripple {
+    to {
+      transform: translate(-50%, -50%) scale(4);
+      opacity: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+
+/* LOADING STATE */
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.hero-inner, .section, .final-motion-content').forEach(el => {
+      el.style.animationPlayState = 'running';
+    });
+  }, 100);
+});
+</script>
+
+</body>
+</html>
